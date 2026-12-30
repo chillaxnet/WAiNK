@@ -1,4 +1,4 @@
-name: Publish WAiNK build 14
+name: Publish WAiNK build 14 as a pre-release
 on:
   workflow_dispatch:
   push:
@@ -21,9 +21,16 @@ jobs:
           cat packages/WAiNK.apk.part-?? > release/WAiNK.apk
           sha256sum -c SHA256SUMS
           echo "74d21b043eaed454d08eecb2c84b3986ec7455188983b44a1a0053b755d25e92  release/WAiNK.apk" | sha256sum -c -
-      - name: Create the private release
+      - name: Publish and verify the WAiNK pre-release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view build-14 >/dev/null 2>&1; then exit 0; fi
-          gh release create build-14 release/WAiNK.apk SHA256SUMS --target "$GITHUB_SHA" --title WAiNK --notes-file docs/RELEASE.md
+          if ! gh release view build-14 >/dev/null 2>&1; then
+            gh release create build-14 release/WAiNK.apk SHA256SUMS --target "$GITHUB_SHA" --title WAiNK --prerelease --latest=false --notes-file docs/RELEASE.md
+          fi
+          gh release view build-14 --json url,isPrerelease,isDraft,assets > release/status.json
+          jq '{url,isPrerelease,isDraft,assets:[.assets[] | {name,size,state}]}' release/status.json
+          jq -e '.isPrerelease and (.isDraft | not) and ([.assets[] | select(.state == "uploaded") | .name] | contains(["WAiNK.apk","SHA256SUMS"]))' release/status.json
+          gh release download build-14 --dir check --pattern WAiNK.apk --pattern SHA256SUMS
+          cmp release/WAiNK.apk check/WAiNK.apk
+          cmp SHA256SUMS check/SHA256SUMS
