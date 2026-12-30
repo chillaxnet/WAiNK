@@ -1,0 +1,15 @@
+release/
+build/
+assets/cars.onnx
+specs/
+private/
+__pycache__/
+*.apk
+*.idsig
+*.jks
+*.keystore
+*.p12
+*.pem
+.env*
+local.properties
+*.pass
