@@ -1,0 +1,21 @@
+Google SigLIP base patch16 224, Apache 2.0 (apache.txt). ONNX conversion by Xenova (https://huggingface.co/Xenova/siglip-base-patch16-224). WAiNK changes: normalized image descriptor and local comparison with precomputed vehicle text embeddings. Runtime Microsoft ONNX Runtime Android 1.20.0 (ort.txt and notices.txt).
+Badge reading: PaddleOCR PP-OCRv4, copyright PaddlePaddle Authors, Apache 2.0. ONNX models distributed by RapidOCR, rapidocr-onnxruntime 1.4.4. See apache.txt.
+Vehicle nomenclature includes name data from matthlavacka/car-list and bnussman/car-info 0.2.7.
+Expanded model names: blanzh/carsBase (cars-base.ru), getFrontend/json-car-list, plus curated everyday passenger cars, generations and light commercial vehicles.
+
+Fiches WAiNK 1.0, selected, matched, translated and reformatted data
+https://www.kaggle.com/datasets/jahaidulislam/car-specification-dataset-1945-2020 (CC0)
+https://www.kaggle.com/datasets/urvishahir/electric-vehicle-specifications-dataset-2025 (Urvish Ahir, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/)
+https://github.com/blanzh/carsBase (reference years)
+https://www.wsupercars.com/wallpapers/porsche/2023-porsche-911-gt3-rs/
+https://newsroom.porsche.com/fr/ppdb/2022/08/taille-pour-les-performances--la-nouvelle-porsche-911-gt3-rs.html
+https://cdn.skoda-storyboard.com/2024/11/TD-Kodiaq-en_83435dd3.pdf
+https://www.renault.co.uk/hybrid-cars/clio/specifications.html
+https://www.dacia.co.uk/hybrid-and-electric-range/duster-suv/compare-specifications.html
+
+WAiNK 1.2.0 · Prix en euros, France. Minimum par gamme parmi les prix disponibles, hors options. 
+ADEME – Car Labelling, 15/12/2026, Licence Ouverte, https://data.ademe.fr/datasets/ademe-car-labelling
+Porsche France https://www.porsche.com/france/models/911/911-gt3-rs/911-gt3-rs/
+https://www.porsche.com/france/models/718/718-cayman-gt4-rs/718-cayman-gt4-rs/
+Škoda France https://www.skoda.fr/_doc/c30246ca-ac0f-405f-90ae-222e099401ff
+Dacia France, gamme Duster · Volkswagen France, gamme Golf.

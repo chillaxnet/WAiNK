@@ -13,3 +13,4 @@ __pycache__/
 .env*
 local.properties
 *.pass
+lib/arm64-v8a/*.so
