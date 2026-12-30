@@ -1,49 +1,58 @@
 <div align="center">
-<img src="assets/round.png" width="82" alt="Logo WAiNK">
+<img src="assets/round.png" width="82" alt="WAiNK logo">
 
 # WAiNK
 
-**Identifier une voiture depuis une photo, vérifier sa fiche et la garder dans My Cars.**
+**Identify a car from a photo, check its specs and save it to My Cars.**
 
-Android 10+ · ARM64 · Français · Analyse hors ligne
+Android 10+ · ARM64 · French interface · Offline recognition
 </div>
 
-## Installer sur Android
+## Install WAiNK
 
-Depuis un clone ou le ZIP GitHub décompressé, exécuter `python3 scripts/restore.py` (Windows avec Python 3.11+ : `py -3 scripts/restore.py`). Le script assemble les 31 parties et vérifie le fichier **release/WAiNK.apk** avant de restaurer le modèle IA et les deux bibliothèques ARM64. Dans l’archive de transfert, le même fichier se trouve dans `release/`. Vérifier au besoin son empreinte avec `sha256sum -c SHA256SUMS`. Ouvrir le fichier sur le téléphone. Si Android propose une mise à jour, la valider sans désinstaller l’application. La collection est stockée sur l’appareil.
+Look for **WAiNK.apk** under [Releases](https://github.com/chillaxnet/WAiNK/releases). If you already have the signed APK, open it on your phone. When Android offers an update, install it over the existing app to keep your collection.
 
-> La branche 0.9 utilise un identifiant différent. Conserver cette installation si elle contient des photos. Il n’existe pas de transfert automatique entre les deux branches.
+You can also assemble the signed APK offline. Clone this repository or extract the entire GitHub ZIP. From the project root, run the command for your computer with Python 3.11 or later.
 
-## Premier scan
+| Platform | Command |
+| --- | --- |
+| Windows | `py -3 scripts/restore.py` |
+| macOS or Linux | `python3 scripts/restore.py` |
 
-<img align="right" width="214" src="docs/fiche.png" alt="Fiche du Cayman GT4 RS avec photo, performances et prix">
+The script combines 31 parts, verifies the SHA-256 checksum and restores the recognition model and two ARM64 libraries. Transfer **release/WAiNK.apk** to your phone and open it.
 
-1. Autoriser la caméra ou choisir une photo de la galerie.
-2. Ajuster le cadre après la capture. L’extérieur de la sélection est flouté à l’écran.
-3. Toucher une suggestion ou saisir un modèle. Utiliser **Changer** si nécessaire.
-4. Préciser la génération et le moteur. Les chiffres affichés avant confirmation décrivent une version d’exemple.
-5. Ajouter une note et toucher **Add to My Cars**. La fiche reste consultable dans la collection.
+> **Upgrading from 0.9?** Keep the old app installed if it contains photos you want to keep. It uses a different Android application ID, so its collection stays separate.
 
-**Discover** permet aussi de rechercher une voiture sans photo et de filtrer les résultats avec fiche technique.
+## Scan your first car
 
-### Couverture du build 14
+<img align="right" width="214" src="docs/fiche.png" alt="Porsche 718 Cayman GT4 RS with its photo, performance figures and starting price">
 
-| Données | Couverture |
-| --- | ---: |
-| Marques | 440 |
-| Entrées du catalogue, générations et variantes incluses | 6 699 |
-| Entrées avec motorisations | 2 282 |
-| Entrées avec un prix de référence, gamme comprise | 296 |
+1. Allow camera access or pick a photo from your gallery.
+2. Drag the crop handles around the car. The area outside the frame appears blurred.
+3. Tap a suggestion or type a model name. Tap **Changer** (Change) to choose again.
+4. Select the generation and engine. Until you confirm a version, the figures describe an example configuration.
+5. Add a note and tap **Add to My Cars** to save the photo and details on your device.
 
-Le prix correspond à un tarif neuf français de référence. Plusieurs générations peuvent partager le même montant de gamme. La valeur de revente dépend notamment de l’état et du kilométrage. La reconnaissance propose des candidats à confirmer et peut confondre deux modèles.
+Use **Discover** to browse without a photo. Select **Avec fiche technique uniquement** to see only entries with specifications.
 
 <br clear="right">
 
-## Développer et publier
+## Catalog coverage
 
-- [Publier les versions sur GitHub](docs/GITHUB.md)
-- [Architecture, compilation, tests et signature](docs/TECHNIQUE.md)
-- [Données, droits et confidentialité](docs/DONNEES.md)
-- [Notes de version](docs/RELEASE.md)
+| Build 14 | Count |
+| --- | ---: |
+| Makes | 440 |
+| Catalog entries, including generations and variants | 6,699 |
+| Entries with engine specifications | 2,282 |
+| Entries with a reference price, including model ranges | 296 |
 
-L’interface HTML, CSS et JavaScript est modifiable dans [assets/index.html](assets/index.html). La partie Android est fournie en DEX et en Smali extrait. Le code Java original et la clé de signature ne figurent pas dans le dépôt.
+Check the suggested model before saving. Similar cars can look alike, and the engine or trim may be impossible to identify from a photo. Prices refer to new cars in France. Several generations may share a starting price for the model range. Resale values depend on mileage, condition and other factors.
+
+## Developer guides
+
+- [Architecture, builds, signing and tests](docs/TECHNIQUE.md)
+- [Data sources, licensing and privacy](docs/DONNEES.md)
+- [GitHub releases and contributions](docs/GITHUB.md)
+- [Build 14 release notes](docs/RELEASE.md)
+
+Edit the HTML, CSS and JavaScript in [assets/index.html](assets/index.html). The Android layer includes compiled DEX and disassembled Smali. The original Java sources and signing key are outside this repository.

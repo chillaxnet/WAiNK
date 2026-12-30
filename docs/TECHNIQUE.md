@@ -1,29 +1,29 @@
-# Architecture et reprise
+# Architecture and development
 
-| Emplacement | Rôle |
+The local WebView uses the Wink bridge to access the camera and recognition engine. The engine compares the cropped image with catalog references. Badge text and saved cars can also affect the ranking. The user confirms the model, generation and engine.
+
+| Location | Purpose |
 | --- | --- |
-| AndroidManifest.xml, res/ | Autorisation caméra, lancement, présentation et icônes |
-| assets/index.html | Écrans, recadrage, suggestions, recherche, génération et stockage IndexedDB |
-| assets/labels.txt, refs.json | Catalogue et références de comparaison |
-| assets/specs.js, prices.js | Fiches et prix déjà générés |
-| assets/cars.onnx | Encodeur visuel du build 14, restauré depuis la release |
-| assets/det.onnx, rec.onnx | Lecture de texte sur les badges |
-| classes.dex, lib/arm64-v8a/ | Pont Android et bibliothèques ONNX Runtime |
-| smali/fr/ahmed/waink/ | Main, Engine et Badge désassemblés avec Apktool 2.11.1 |
+| `AndroidManifest.xml`, `res/` | Camera permission, launch screen, theme and icons |
+| `assets/index.html` | Screens, crop controls, suggestions, search, generation selection and IndexedDB storage |
+| `assets/labels.txt`, `assets/refs.json` | Catalog labels and comparison references |
+| `assets/specs.js`, `assets/prices.js` | Generated specifications and reference prices |
+| `assets/cars.onnx` | Visual encoder restored from build 14 |
+| `assets/det.onnx`, `assets/rec.onnx` | Badge text detection and recognition |
+| `classes.dex`, `lib/arm64-v8a/` | Android bridge and ONNX Runtime libraries |
+| `smali/fr/ahmed/waink/` | Main, Engine and Badge disassembled with Apktool 2.11.1 |
 
-Le pont Wink relie la WebView locale à la caméra et au moteur d’analyse. Le modèle compare la sélection avec les références du catalogue. Le classement peut également exploiter les badges et les voitures déjà enregistrées. La photo ne suffit pas pour garantir la finition ou le moteur.
+## Restore a fresh clone
 
-## Restaurer après un clone
-
-Depuis la racine du dépôt, avec Python 3.11+.
+Run the following command from the project root with Python 3.11 or later.
 
 ```sh
 python3 scripts/restore.py
 ```
 
-Les fichiers de packages/ permettent une restauration hors ligne. Le script restaure les deux bibliothèques ARM64 et le modèle IA. Il vérifie l’empreinte avant extraction et protège les modifications locales.
+The script assembles the signed APK offline from `packages/` if needed. It verifies the checksum before extracting the model and both ARM64 libraries. If a local file differs, the script stops to preserve your changes.
 
-## Tester
+## Test the interface
 
 ```sh
 python3 -m pip install playwright==1.51.0
@@ -31,18 +31,22 @@ python3 -m playwright install chromium
 python3 tests/interface.py
 ```
 
-La variable CHROMIUM peut désigner un exécutable local. Le test utilise une photo de démonstration et simule le pont Android afin de contrôler le recadrage, le changement de moteur, les prix, le retour, la recherche et la persistance dans My Cars. Les captures restent dans build/. La configuration de test GitHub Actions est fournie avec le projet.
+Set `CHROMIUM` to use a local browser executable. The test uses a demo photo and a simulated Android bridge to check cropping, engine selection, prices, back navigation, search and saved selections in My Cars. Screenshots go to `build/`. The [GitHub Actions workflow](../.github/workflows/test.yml) runs the same scenario.
 
-Sur téléphone, vérifier séparément la permission refusée puis accordée, la galerie, le flash, la reconnaissance en mode avion, la fermeture et la réouverture de la collection, puis la mise à jour sans perte de données.
+On a physical phone, deny and then grant camera access. Check gallery import, flash, offline recognition in airplane mode, collection persistence after restarting and data retention after an update.
 
-## Construire
+## Build and sign
 
-Linux ou WSL avec Bash, zip, JDK 17, Android SDK Platform 35 et Build Tools 35.0.0. Définir ANDROID_HOME vers le SDK et éventuellement BUILD_TOOLS vers le dossier contenant aapt, zipalign et apksigner.
+Use Linux or WSL with Bash, zip, JDK 17, Android SDK Platform 35 and Build Tools 35.0.0. Set `ANDROID_HOME` to the SDK directory. To use a different tool location, set `BUILD_TOOLS` to the folder containing aapt, zipalign and apksigner.
 
 ```sh
 bash scripts/build.sh
 ```
 
-Sans clé, le résultat est build/aligned.apk, non installable. Avec WAiNK_KEYSTORE défini vers un keystore externe, apksigner demande le mot de passe et produit build/WAiNK.apk. Pour mettre à jour le build 14, conserver fr.ahmed.waink.details et le certificat de signature, et augmenter versionCode. Une nouvelle clé ne permettra pas de remplacer cette installation.
+Without a key, the script produces an unsigned file at `build/aligned.apk`. Android requires a signature before installation. Set `WAiNK_KEYSTORE` to the path of an external keystore to have apksigner prompt for its password and write `build/WAiNK.apk`.
 
-La compilation standard réutilise classes.dex. Les fichiers Smali sont une représentation issue du binaire. Pour les modifier, utiliser une chaîne Smali compatible, réassembler classes.dex puis reconstruire et tester le paquet. Les fichiers Java initiaux et le projet Gradle original ne sont pas disponibles ici.
+To update build 14 in place, keep the application ID `fr.ahmed.waink.details`, sign with the same certificate and increase `versionCode`. A different signing key cannot replace the existing installation.
+
+## Modify the Android layer
+
+The build script reuses `classes.dex`. To apply Smali edits, use compatible Smali tools to assemble a new DEX file, replace `classes.dex`, rebuild the APK and test it. The original Java sources and Gradle project are unavailable.

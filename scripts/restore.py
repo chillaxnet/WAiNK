@@ -1,4 +1,4 @@
-"""Restaurer le modèle exact du build 14 depuis son APK vérifiée."""
+"""Restore the build 14 model and libraries from the verified APK."""
 import hashlib, pathlib, zipfile, shutil, tempfile
 root = pathlib.Path(__file__).resolve().parents[1]
 apk = root / 'release/WAiNK.apk'
@@ -7,11 +7,11 @@ expected = (root/'SHA256SUMS').read_text().split()[0]
 def check(file):
     with file.open('rb') as f:
         if hashlib.file_digest(f, 'sha256').hexdigest() != expected:
-            raise SystemExit('Empreinte de l’APK inattendue.')
+            raise SystemExit('APK checksum mismatch.')
 if not apk.is_file():
     parts = [root/'packages'/f'WAiNK.apk.part-{i:02d}' for i in range(31)]
     if not all(p.is_file() for p in parts):
-        raise SystemExit('Téléchargez les 31 parties du dépôt ou placez WAiNK.apk dans release/.')
+        raise SystemExit('Download all 31 parts or place WAiNK.apk in release/.')
     apk.parent.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=apk.parent) as tmp:
         assembled = pathlib.Path(tmp)/'WAiNK.apk'
@@ -27,8 +27,8 @@ with zipfile.ZipFile(apk) as z:
         target = root / name
         content = z.read(name)
         if target.exists() and target.read_bytes() != content:
-            raise SystemExit(f'Fichier local différent, conservé : {name}')
+            raise SystemExit(f'Kept the modified local file {name}')
         if not target.exists():
             target.parent.mkdir(exist_ok=True, parents=True)
             target.write_bytes(content)
-print('APK vérifiée, modèle et bibliothèques ARM64 prêts.')
+print('APK verified. The model and ARM64 libraries are ready.')

@@ -1,4 +1,4 @@
-name: Interface WAiNK
+name: WAiNK interface tests
 on: [push, pull_request]
 permissions:
   contents: read

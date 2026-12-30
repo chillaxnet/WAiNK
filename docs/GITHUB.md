@@ -1,21 +1,34 @@
-# Publier une version privée
+# GitHub releases and contributions
 
-Le dépôt de travail est [chillaxnet/WAiNK](https://github.com/chillaxnet/WAiNK). La branche principale est `main`.
+The default branch of [chillaxnet/WAiNK](https://github.com/chillaxnet/WAiNK) is `main`. Keep the repository private while reviewing distribution rights for the bundled assets.
 
-## Télécharger le build 14
+## Get build 14
 
-Depuis **Code → Download ZIP**, extraire le répertoire entier, puis y exécuter `py -3 scripts/restore.py` sous Windows ou `python3 scripts/restore.py` sous Linux et macOS. Le script produit **release/WAiNK.apk** à partir de **packages/**. Python 3.11 ou plus récent suffit.
+Download **WAiNK.apk** from [Releases](https://github.com/chillaxnet/WAiNK/releases) when available. Alternatively, select **Code → Download ZIP**, extract the entire archive and follow the [offline installation instructions](../README.md#install-waink). Python 3.11 or later can reconstruct the signed APK from the files in `packages/`.
 
-## Publier la première release si elle est absente
+## Publish build 14 manually
 
-Avec GitHub CLI connecté au dépôt privé, depuis un clone complet du projet après restauration, vérifier le dépôt et l’absence du tag avant de créer la release.
+Check the [release workflow](../.github/workflows/release.yml) first. If the release already exists or a run is in progress, skip this step. Otherwise, sign in with GitHub CLI, restore the APK and run these checks from a clean clone of the private repository.
 
 ```sh
 gh repo view --json nameWithOwner,visibility
 gh release list
-gh release create build-14 release/WAiNK.apk SHA256SUMS --target main --title WAiNK --notes-file docs/RELEASE.md
+git fetch --tags
+git tag --list build-14
+sha256sum -c SHA256SUMS
 ```
 
-## Modifications suivantes
+If the repository is correct, the checksum matches and the tag is absent, publish the verified APK from the build 14 revision.
 
-Créer une branche avec `git switch -c amelioration/fiche`, modifier l’interface et exécuter les tests. Après un commit, envoyer la branche avec `git push -u origin HEAD` puis ouvrir une pull request avec `gh pr create --web`. Contrôler les différences et les résultats des tests avant fusion. Conserver la release build-14 pour restaurer le modèle initial.
+```sh
+gh release create build-14 release/WAiNK.apk SHA256SUMS --target "$(git rev-parse HEAD)" --title WAiNK --notes-file docs/RELEASE.md
+```
+
+## Submit a change
+
+1. Create a branch with `git switch -c feature/car-details`.
+2. Make your changes and [run the interface tests](TECHNIQUE.md#test-the-interface).
+3. Review the diff, commit your changes and run `git push -u origin HEAD`.
+4. Open a pull request with `gh pr create --web`. Review the changes and test results before merging.
+
+Keep the original build 14 release and its checksum available for restoration.
