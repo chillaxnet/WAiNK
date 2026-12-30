@@ -10,17 +10,19 @@ WAiNK is an offline Android app that identifies cars from photos. Compare sugges
 <img src="https://img.shields.io/badge/Android-10%2B-3DDC84" alt="Android 10 and later">
 <img src="https://img.shields.io/badge/CPU-ARM64-5373EB" alt="ARM64">
 <img src="https://img.shields.io/badge/Inference-ONNX%20Runtime-8160CC" alt="ONNX Runtime">
-<img src="https://img.shields.io/badge/Interface-French-E14DA0" alt="French interface">
+<img src="https://img.shields.io/badge/Interface-English-E14DA0" alt="English interface">
 
 [Install](#install-waink) · [How it works](#scan-your-first-car) · [Contribute](CONTRIBUTING.md) · [Report a bug](https://github.com/chillaxnet/WAiNK/issues/new/choose)
 
 </div>
 
 <p align="center">
-  <img src="docs/crop.png" width="29%" alt="Adjusting the crop around a Porsche">
-  <img src="docs/fiche.png" width="29%" alt="Cayman GT4 RS specifications and price">
-  <img src="docs/catalog.png" width="29%" alt="Finding Porsche 911 variants in Discover">
+  <img src="docs/crop-en.png" width="29%" alt="Adjusting the crop around a Porsche">
+  <img src="docs/fiche-en.png" width="29%" alt="Cayman GT4 RS specifications and price">
+  <img src="docs/catalog-en.png" width="29%" alt="Finding Porsche 911 variants in Discover">
 </p>
+
+<p align="center"><em>English interface preview · Build 15</em></p>
 
 ## From sketch to scan
 
@@ -32,7 +34,7 @@ In a short hackathon-style sprint, we turned a Figma sketch into an Android prot
 
 Look for **WAiNK.apk** under [Releases](https://github.com/chillaxnet/WAiNK/releases). If you already have the signed APK, open it on your phone. When Android offers an update, install it over the existing app to keep your collection.
 
-You can also assemble the signed APK offline. Clone this repository or extract the entire GitHub ZIP. From the project root, run the command for your computer with Python 3.11 or later.
+The offline restore script assembles **build 14**, which has a French interface. Clone this repository or extract the entire GitHub ZIP. From the project root, run the command for your computer with Python 3.11 or later.
 
 | Platform | Command |
 | --- | --- |
@@ -46,16 +48,16 @@ The script combines 31 parts, verifies the SHA-256 checksum and restores the rec
 ## Scan your first car
 
 1. Allow camera access or pick a photo from your gallery.
-2. Drag the crop handles around the car. The area outside the frame appears blurred.
-3. Tap a suggestion or type a model name. Tap **Changer** (Change) to choose again.
+2. Drag the crop handles around the car and tap **Analyze**. The area outside the frame appears blurred.
+3. Tap a suggestion or type a model name. Tap **Change** to choose again.
 4. Select the generation and engine. Until you confirm a version, the figures describe an example configuration.
 5. Add a note and tap **Add to My Cars** to save the photo and details on your device.
 
-Use **Discover** to browse without a photo. Select **Avec fiche technique uniquement** to see only entries with specifications.
+Use **Discover** to browse without a photo. Select **Only cars with specifications** to see only entries with specifications.
 
 ## Catalog coverage
 
-| Build 14 | Count |
+| Builds 14 and 15 | Count |
 | --- | ---: |
 | Brands | 440 |
 | Catalog entries, including generations and variants | 6,699 |
