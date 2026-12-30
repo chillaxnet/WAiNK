@@ -8,6 +8,12 @@
 Android 10+ · ARM64 · French interface · Offline recognition
 </div>
 
+## From sketch to scan
+
+What if you could spot a car on your street and add it to a collection as easily as taking a photo in *Grand Theft Auto V*?
+
+We took a hackathon approach. In a short sprint, we picked one challenge and turned a Figma sketch into a working Android prototype. Our goal was to photograph a car, identify it offline and save it before walking away.
+
 ## Install WAiNK
 
 Look for **WAiNK.apk** under [Releases](https://github.com/chillaxnet/WAiNK/releases). If you already have the signed APK, open it on your phone. When Android offers an update, install it over the existing app to keep your collection.
@@ -56,3 +62,11 @@ Check the suggested model before saving. Similar cars can look alike, and the en
 - [Build 14 release notes](docs/RELEASE.md)
 
 Edit the HTML, CSS and JavaScript in [assets/index.html](assets/index.html). The Android layer includes compiled DEX and disassembled Smali. The original Java sources and signing key are outside this repository.
+
+---
+
+## Credits and rights
+
+[Snapmatic in *Grand Theft Auto V*](https://www.rockstargames.com/newswire/article/ak14o8838kak54/the-first-snapmatic-photo-contest-epicphotobomb.html) inspired the camera experience. The WAiNK name and scanning concept come from [Rockstar Games’ fictional app in *Grand Theft Auto VI*](https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s).
+
+This is an independent fan project. We claim no ownership of the WAiNK name, in-game branding or artwork. All rights remain with their respective owners. Grand Theft Auto and Rockstar Games are trademarks of Take-Two Interactive Software, Inc. Neither Rockstar Games nor Take-Two Interactive sponsors or endorses this project.
