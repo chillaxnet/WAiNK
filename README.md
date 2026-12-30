@@ -64,6 +64,12 @@ Use **Discover** to browse without a photo. Select **Avec fiche technique unique
 
 Check the suggested model before saving. Similar cars can look alike, and the engine or trim may be impossible to identify from a photo. Prices refer to new cars in France. Several generations may share a starting price for the model range. Resale values depend on mileage, condition and other factors.
 
+## Want to contribute to the design?
+
+[**Open WAiNK in Figma ↗**](https://www.figma.com/design/QGXCYjAEnIrcGwMqAomwxP/WAiNK--Copy-?node-id=0-1)
+
+Duplicate the file, try out your changes, then [open a GitHub issue](https://github.com/chillaxnet/WAiNK/issues/new/choose) with a screenshot or a link to your design. Tell us what you changed and why.
+
 ## Privacy and support
 
 The recognition model runs on your phone. The app does not request Internet access. Your garage stays on the device, so clearing app storage or uninstalling WAiNK can erase it. The blur around a crop is only a preview effect. The original image may still be saved for later cropping.
