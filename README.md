@@ -57,7 +57,7 @@ Use **Discover** to browse without a photo. Select **Avec fiche technique unique
 
 | Build 14 | Count |
 | --- | ---: |
-| Makes | 440 |
+| Brands | 440 |
 | Catalog entries, including generations and variants | 6,699 |
 | Entries with engine specifications | 2,282 |
 | Entries with a reference price, including model ranges | 296 |
