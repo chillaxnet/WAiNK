@@ -1,0 +1,29 @@
+name: Publier WAiNK build 14
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assembler et vérifier le paquet signé
+        run: |
+          mkdir -p release
+          cat packages/WAiNK.apk.part-?? > release/WAiNK.apk
+          sha256sum -c SHA256SUMS
+          echo "74d21b043eaed454d08eecb2c84b3986ec7455188983b44a1a0053b755d25e92  release/WAiNK.apk" | sha256sum -c -
+      - name: Créer la release privée
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view build-14 >/dev/null 2>&1; then exit 0; fi
+          gh release create build-14 release/WAiNK.apk SHA256SUMS --target "$GITHUB_SHA" --title WAiNK --notes-file docs/RELEASE.md
