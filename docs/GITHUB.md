@@ -1,6 +1,6 @@
 # GitHub releases and contributions
 
-The default branch of [chillaxnet/WAiNK](https://github.com/chillaxnet/WAiNK) is `main`. Keep the repository private while reviewing distribution rights for the bundled assets.
+The default branch of [chillaxnet/WAiNK](https://github.com/chillaxnet/WAiNK) is `main`.
 
 ## Get build 14
 
@@ -8,7 +8,7 @@ Download **WAiNK.apk** from [Releases](https://github.com/chillaxnet/WAiNK/relea
 
 ## Publish build 14 manually
 
-Check the [release workflow](../.github/workflows/release.yml) first. If the release already exists or a run is in progress, skip this step. Otherwise, sign in with GitHub CLI, restore the APK and run these checks from a clean clone of the private repository.
+Check the [release workflow](../.github/workflows/release.yml) first. If the release already exists or a run is in progress, skip this step. Otherwise, sign in with GitHub CLI, restore the APK and run these checks from a clean clone of the repository.
 
 ```sh
 gh repo view --json nameWithOwner,visibility

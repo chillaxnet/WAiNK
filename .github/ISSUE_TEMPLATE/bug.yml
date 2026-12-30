@@ -1,0 +1,39 @@
+name: Bug or incorrect vehicle match
+description: Report a crash, incorrect suggestion, missing model or inaccurate specification.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "This report is public. Omit private images, license plates, addresses and credentials."
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did this happen?
+      options:
+        - Camera or crop
+        - Vehicle recognition
+        - Catalog, specifications or prices
+        - My Cars
+        - Installation or update
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the viewing angle or search terms if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: For a bad match, include the actual model and the suggestions. For data corrections, link a reliable source.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device, Android version and app build
+      placeholder: Galaxy S23, Android 17, build 14

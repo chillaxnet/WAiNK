@@ -1,0 +1,18 @@
+name: Feature request
+description: Suggest an improvement to WAiNK.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe a specific situation where the current app falls short.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How should it work?
+      description: Explain what you would expect to see or do on your phone.
+    validations:
+      required: true

@@ -3,10 +3,24 @@
 
 # WAiNK
 
-**Identify a car from a photo, check its specs and save it to My Cars.**
+**Spot a car. Find its model. Build your garage.**
 
-Android 10+ · ARM64 · French interface · Offline recognition
+WAiNK is an offline Android app that identifies cars from photos. Compare suggested models, explore engine specifications and French new-car prices, then save your finds to **My Cars**.
+
+<img src="https://img.shields.io/badge/Android-10%2B-3DDC84" alt="Android 10 and later">
+<img src="https://img.shields.io/badge/CPU-ARM64-5373EB" alt="ARM64">
+<img src="https://img.shields.io/badge/Inference-ONNX%20Runtime-8160CC" alt="ONNX Runtime">
+<img src="https://img.shields.io/badge/Interface-French-E14DA0" alt="French interface">
+
+[Install](#install-waink) · [How it works](#scan-your-first-car) · [Contribute](CONTRIBUTING.md) · [Report a bug](https://github.com/chillaxnet/WAiNK/issues/new/choose)
+
 </div>
+
+<p align="center">
+  <img src="docs/crop.png" width="29%" alt="Adjusting the crop around a Porsche">
+  <img src="docs/fiche.png" width="29%" alt="Cayman GT4 RS specifications and price">
+  <img src="docs/catalog.png" width="29%" alt="Finding Porsche 911 variants in Discover">
+</p>
 
 ## From sketch to scan
 
@@ -31,8 +45,6 @@ The script combines 31 parts, verifies the SHA-256 checksum and restores the rec
 
 ## Scan your first car
 
-<img align="right" width="214" src="docs/fiche.png" alt="Porsche 718 Cayman GT4 RS with its photo, performance figures and starting price">
-
 1. Allow camera access or pick a photo from your gallery.
 2. Drag the crop handles around the car. The area outside the frame appears blurred.
 3. Tap a suggestion or type a model name. Tap **Changer** (Change) to choose again.
@@ -40,8 +52,6 @@ The script combines 31 parts, verifies the SHA-256 checksum and restores the rec
 5. Add a note and tap **Add to My Cars** to save the photo and details on your device.
 
 Use **Discover** to browse without a photo. Select **Avec fiche technique uniquement** to see only entries with specifications.
-
-<br clear="right">
 
 ## Catalog coverage
 
@@ -53,6 +63,14 @@ Use **Discover** to browse without a photo. Select **Avec fiche technique unique
 | Entries with a reference price, including model ranges | 296 |
 
 Check the suggested model before saving. Similar cars can look alike, and the engine or trim may be impossible to identify from a photo. Prices refer to new cars in France. Several generations may share a starting price for the model range. Resale values depend on mileage, condition and other factors.
+
+## Privacy and support
+
+The recognition model runs on your phone. The app does not request Internet access. Your garage stays on the device, so clearing app storage or uninstalling WAiNK can erase it. The blur around a crop is only a preview effect. The original image may still be saved for later cropping.
+
+- [Report an incorrect match or suggest a feature](https://github.com/chillaxnet/WAiNK/issues/new/choose)
+- [Report a security issue privately](SECURITY.md)
+- [Contribute a fix or catalog correction](CONTRIBUTING.md)
 
 ## Developer guides
 

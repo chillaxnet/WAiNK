@@ -8,7 +8,7 @@ The blur outside the frame is a display effect. WAiNK may keep the original phot
 
 ## Distribution and attribution
 
-The repository includes demo assets and a first name in the profile. Keep personal photos, identifiable license plates and signing keys out of commits. Review the rights to photographs, lettering, models and third-party data before making the repository public.
+The repository includes demo assets and a first name in the profile. Keep personal photos, identifiable license plates and signing keys out of commits. Review the rights to photographs, lettering, models and third-party data before redistributing any of those materials.
 
 See [model and dataset credits](../assets/model.txt) for sources and adaptations. The repository also includes the [Apache license](../assets/apache.txt), [ONNX Runtime license](../assets/ort.txt), [third-party notices](../assets/notices.txt) and [Inter license](../assets/InterLicense.txt).
 
