@@ -5,7 +5,7 @@
 
 **Spot a car. Find its model. Build your garage.**
 
-WAiNK is an offline Android app that identifies cars from photos. Compare suggested models, explore engine specifications and French new-car prices, then save your finds to **My Cars**.
+WAiNK is an offline Android app that identifies cars from photos. Compare suggested models, explore engine specifications and new-car prices, then save your finds to **My Cars**.
 
 <img src="https://img.shields.io/badge/Android-10%2B-3DDC84" alt="Android 10 and later">
 <img src="https://img.shields.io/badge/CPU-ARM64-5373EB" alt="ARM64">
